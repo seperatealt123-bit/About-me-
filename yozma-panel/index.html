@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Yozma side panel</title>
-<meta name="claude:search" content="An interactive 3D model of a pink and white Yozma IN10 e-moto wearing a stick-on side panel that covers the battery and motor. Drag to spin it, pick a panel design, try your own picture, and pull the panel off to see the tape on its back. Bright aqua studio look; a product mock-up or configurator.">
+<meta name="claude:search" content="An interactive 3D model of a pink and white Yozma IN10 e-moto wearing a stick-on side panel that covers the battery and motor, with a silver motor cover, silver pegs, a silver bar mount and a vented chrome number plate. Drag to spin it, pick a panel design, try your own picture, and pull the panel off to see the tape on its back. Bright aqua studio look; a product mock-up or configurator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,900&display=swap">
 <style>
@@ -23,8 +23,8 @@ header{transition:opacity .3s}.near header{opacity:0}
 #designs canvas,#designs span{display:grid;place-items:center;width:76px;height:64px;border-radius:6px;margin-bottom:4px;background:#dff3f7;color:#0b2329;font-size:34px}
 #designs [aria-pressed=true]{background:#0b2329;color:#fff}
 #own{position:absolute;opacity:0;width:1px;height:1px}
-#views{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#views button{font:inherit;color:inherit;background:#dff3f7;border:0;border-radius:8px;min-height:46px;padding:0 13px;cursor:pointer}
+#views{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#views button{font:inherit;color:inherit;background:#dff3f7;border:0;border-radius:8px;min-height:46px;padding:0 clamp(8px,2.2vw,13px);cursor:pointer}
 #views #off{background:#e81c68;color:#fff;min-width:0}
 button:focus-visible,label:focus-within{outline:3px solid #0b2329;outline-offset:2px}
 </style>
@@ -33,7 +33,7 @@ button:focus-visible,label:focus-within{outline:3px solid #0b2329;outline-offset
 <div id="stage"><header><h1>Yozma side panel</h1><p>Drag to spin. Pinch or scroll to zoom.</p></header><div id="load">Loading the 3D bike…</div></div>
 <div id="bar">
 <div id="designs" role="group" aria-label="Panel design"></div>
-<div id="views"><button id="off" aria-pressed="false">Take panel off</button><button id="v-right">Right</button><button id="v-left">Left</button><button id="v-close">Close-up</button></div>
+<div id="views"><button id="off" aria-pressed="false">Take panel off</button><button id="v-right">Right</button><button id="v-left">Left</button><button id="v-front">Front</button><button id="v-close">Close-up</button></div>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -57,7 +57,7 @@ const word = (c, s, x, y, size, fill, side, rot = 0, stroke) => {
   if (stroke) { c.lineJoin = 'round'; c.lineWidth = size * .11; c.strokeStyle = stroke; c.strokeText(s, 0, 0); }
   c.fillStyle = fill; c.fillText(s, 0, 0); c.restore();
 };
-const brand = (c, fill, side) => side > 0 ? word(c, 'WEST COAST MOTO', 744, 673, 14, fill, side) : word(c, 'WEST COAST MOTO', 822, 522, 15, fill, side, -.42);
+const brand = (c, fill, side) => side > 0 ? word(c, 'WEST COAST MOTO', 744, 673, 14, fill, side) : word(c, 'WEST COAST MOTO', 812, 541, 12.5, fill, side, .42);
 const flame = (c, o, fill) => {
   c.beginPath(); c.moveTo(960, 340 + o);
   const t = [[770, 372, 850, 410], [725, 425, 868, 462], [690, 478, 838, 508], [668, 548, 812, 566], [672, 610, 800, 622], [690, 668, 812, 672]];
@@ -234,19 +234,56 @@ try {
   const clamp = t => { const g = new THREE.BoxGeometry(.52, .2, 1.72, 1, 1, 1), m = add(g, pink); m.position.copy(F(t, 0)); m.position.x -= .06; m.rotation.z = -rake * -1; m.rotation.z = Math.PI / 2 - Math.atan2(485, 268); return m; }; clamp(.035); clamp(.25);
   for (const t of [.035, .25]) for (const z of [-62, 62]) rod(F(t - .02, z), F(t + .02, z), 25, pink);
   { const g = new THREE.Group(); g.position.copy(V(1090, 262, 0)); g.rotation.z = Math.PI / 2 - Math.atan2(485, 268) ; bike.add(g); // number plate, faces forward
-    const o = [[-68, 88], [68, 88], [80, 60], [72, -34], [52, -92], [-52, -92], [-72, -34], [-80, 60]], s = new THREE.Shape(o.map(q => new THREE.Vector2(q[0] / 100, q[1] / 100)));
-    const cv = document.createElement('canvas'); cv.width = cv.height = 768; const c = cv.getContext('2d'); c.scale(4, 4); c.fillStyle = '#fff'; c.fillRect(0, 0, 192, 192); c.strokeStyle = PINK; c.lineWidth = 3; c.strokeRect(50, 34, 92, 112); c.fillStyle = PINK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'italic 900 122px "Barlow Condensed","Arial Narrow",sans-serif'; c.fillText('1', 94, 94); c.font = 'italic 900 15px "Barlow Condensed","Arial Narrow",sans-serif'; c.fillText('WEST COAST MOTO', 96, 22); c.fillText('YOZMA', 96, 162);
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const geo = new THREE.ExtrudeGeometry(s, { depth: .04, bevelSize: .02, bevelThickness: .02, bevelSegments: 2 }), q = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < q.count; i++) uv.setXY(i, q.getX(i) / 1.92 + .5, q.getY(i) / 1.92 + .5);
-    const m = add(geo, M('#fff', .35, { map: t, clearcoat: .6 }), g); m.rotation.y = Math.PI / 2;
+    // our Chrome Hearts vented plate (chrome): product photo cut out and wrapped on a folded shell, mesh is see-through
+    const t = await new THREE.TextureLoader().loadAsync('plate.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+    const shellAt = back => { const geo = new THREE.PlaneGeometry(1.94, 1.865, 40, 40), q = geo.attributes.position; for (let i = 0; i < q.count; i++) { const u = Math.abs(q.getX(i)) / .97, v = q.getY(i) / .93; q.setZ(i, .16 - .32 * Math.pow(u, 1.7) - .1 * v * v - back); } geo.computeVertexNormals(); return geo; };
+    const face = add(shellAt(0), M('#fff', .3, { map: t, alphaTest: .4, metalness: .25, clearcoat: .8, clearcoatRoughness: .1, side: THREE.DoubleSide }), g); face.rotation.y = Math.PI / 2; face.position.set(.02, -.04, 0);
+    for (let i = 1; i < 6; i++) { const b = add(shellAt(i * .009), M('#050505', .6, { map: t, alphaTest: .4, side: THREE.DoubleSide }), g); b.material.color.setScalar(.03); b.rotation.y = Math.PI / 2; b.position.copy(face.position); }
     const l = add(new THREE.BoxGeometry(.3, .42, .86), white, g); l.position.set(-.04, 1.12, 0); for (const z of [-.2, .2]) { const e = add(new THREE.CylinderGeometry(.165, .165, .06, 28), lens, g); e.rotation.z = Math.PI / 2; e.position.set(.13, 1.12, z); } }
-  slab([[1062, 372], [1100, 340], [1150, 318], [1245, 312], [1318, 332], [1398, 364], [1385, 368], [1312, 346], [1240, 332], [1155, 342], [1112, 372], [1070, 402]], -50, 50, pink, 5);
-  both([[1090, 368], [1150, 330], [1240, 322], [1250, 334], [1155, 346], [1108, 384]], 44, 53, white, 3);
   { const p = z => { const s = Math.sign(z), a = Math.abs(z); return a < 60 ? V(968, 158, z) : a < 150 ? V(958, 124, z) : V(925, 116, z); };
     tube([-318, -200, -130, -50, 0, 50, 130, 200, 318].map(p), 11, black, 120);
-    for (const s of [-1, 1]) { rod(p(s * 215), p(s * 325), 17, white); rod(p(s * 205), p(s * 214), 24, black); rod(p(s * 165), p(s * 190), 17, black); tube([V(942, 120, s * 180), V(975, 126, s * 205), V(968, 128, s * 300)], 5, steel, 30); tube([V(945, 128, s * 165), V(1010, 150, s * 120), V(1040, 230, s * 72), V(1075, 400, s * 66)], 3.5, black, 50); rod(V(980, 205, s * 28), V(968, 158, s * 28), 13, steel); }
+    for (const s of [-1, 1]) { rod(p(s * 215), p(s * 325), 17, white); rod(p(s * 205), p(s * 214), 24, black); rod(p(s * 165), p(s * 190), 17, black); tube([V(942, 120, s * 180), V(975, 126, s * 205), V(968, 128, s * 300)], 5, steel, 30); tube([V(945, 128, s * 165), V(1010, 150, s * 120), V(1040, 230, s * 72), V(1075, 400, s * 66)], 3.5, black, 50); }
     const d = add(new THREE.BoxGeometry(.3, .5, .7), black); d.position.copy(V(945, 112, 60)); d.rotation.z = .7; }
-  /* pegs */
-  for (const s of [-1, 1]) { slab([[628, 640], [668, 650], [660, 690], [636, 684]], s > 0 ? 66 : -80, s > 0 ? 80 : -66, black, 3); for (const x of [634, 664]) rod(V(x, 676, s * 80), V(x, 676, s * 150), 5, steel); for (const z of [84, 105, 128, 150]) rod(V(630, 676, s * z), V(668, 676, s * z), 5, steel); }
+  /* our silver pegs, with burnt titanium pins */
+  const silver = M('#ffffff', .24, { metalness: .5, clearcoat: .7, clearcoatRoughness: .1 }), ti = M('#4c5fd6', .25, { metalness: 1 }), tiTip = M('#a45ac8', .3, { metalness: 1 });
+  for (const s of [-1, 1]) {
+    const g = new THREE.Group(); g.position.copy(V(640, 682, s * 84)); g.rotation.x = -s * .06; g.rotation.y = s * .1; bike.add(g);
+    const P2 = (a, C = THREE.Shape) => new C(a.map(([f, o]) => new THREE.Vector2(f / 100, s * o / 100)));
+    const top = P2([[-15, 0], [15, 0], [20, 12], [28, 24], [28, 80], [18, 94], [-18, 94], [-28, 80], [-28, 24], [-20, 12]]);
+    top.holes = [[[-13, 48], [13, 48], [19, 54], [19, 76], [12, 84], [-12, 84], [-19, 76], [-19, 54]], [[-19, 24], [-13, 17], [-4, 17], [-4, 39], [-19, 39]], [[4, 17], [13, 17], [19, 24], [19, 39], [4, 39]]].map(h => P2(h, THREE.Path));
+    const geo = new THREE.ExtrudeGeometry(top, { depth: .1, bevelSize: .015, bevelThickness: .015, bevelSegments: 2 }); geo.rotateX(Math.PI / 2); add(geo, silver, g);
+    for (const [f, o] of [[-24, 28], [-24, 45], [-24, 62], [-24, 78], [24, 28], [24, 45], [24, 62], [24, 78], [-10, 89], [10, 89], [0, 43]]) { const a = new THREE.Vector3(f / 100, 0, s * o / 100), b = a.clone().setY(.045), c = a.clone().setY(.075); rod(a, b, 2, tiTip, 2, g); rod(b, c, 2, ti, 1.7, g); }
+    const w = (f, a, b) => rod(new THREE.Vector3(f / 100, a, 0), new THREE.Vector3(f / 100, b, 0), 6, silver, 6, g); w(-21, -.16, .06); w(21, -.16, .06); rod(new THREE.Vector3(-.3, -.05, 0), new THREE.Vector3(.3, -.05, 0), 5, steel, 5, g);
+    slab([[612, 636], [656, 640], [670, 668], [666, 694], [614, 694], [608, 664]], s > 0 ? 68 : -80, s > 0 ? 80 : -68, silver, 3);
+    axial(632, 652, s * 80, s * 84, 6, dark); axial(652, 660, s * 80, s * 84, 5, dark);
+  }
+
+  /* small engraved text on a flat face */
+  const decal = (lines, w, h, colour, p = bike) => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512 * h / w; const c = cv.getContext('2d'); c.fillStyle = colour; c.textAlign = 'center'; c.textBaseline = 'middle'; lines.forEach(([t, y, z]) => { c.font = `italic 900 ${z}px "Barlow Condensed","Arial Narrow",sans-serif`; c.fillText(t, 256, y * cv.height, 500); });
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 100, h / 100), new THREE.MeshBasicMaterial({ map: t, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 })); p.add(m); return m; };
+
+  /* our silver 31.8 mm direct mount: two clamps, (a, h) = forward and up from the top clamp */
+  { const L = (a, h) => [985 + a * .875 - h * .484, 215 - a * .484 - h * .875], LV = (a, h, z) => V(...L(a, h), z), hole = (a, h, r) => Array.from({ length: 28 }, (_, i) => L(a + r * Math.cos(-i * Math.PI / 14), h + r * Math.sin(-i * Math.PI / 14)));
+    const body = [[-44, -10], [32, -10], [32, 2], [22, 12], [24, 27], [38, 32], [43, 40], [43, 77], [37, 86], [22, 91], [4, 90], [-12, 80], [-19, 58], [-24, 30], [-32, 6], [-44, 2]].map(q => L(...q));
+    for (const s of [-1, 1]) {
+      const z0 = s > 0 ? 20 : -44, z1 = z0 + 24, zm = (z0 + z1) / 2; add(slabG(body, z0, z1, 2, [hole(12.7, 58, 16), hole(0, 17, 8)]), silver);
+      for (const [a, h] of [[40, 81], [40, 36]]) { rod(LV(a - 6, h, zm), LV(a + 8, h, zm), 7, steel, 6); rod(LV(a + 8, h, zm), LV(a + 8.6, h, zm), 3.4, black); }
+      rod(LV(-38, 0, zm), LV(-38, 9, zm), 7, steel, 6);
+      for (const z of [z0 + .3, z1 - .3]) rod(LV(16, 75, z), LV(16, 90, z), .7, dark);
+      const d = decal([['WEST COAST', .36, 118], ['MOTO', .74, 84]], 27, 13, '#16181c'), n = LV(1, 0, 0).sub(LV(0, 0, 0)).normalize(), up = LV(0, 1, 0).sub(LV(0, 0, 0)).normalize();
+      d.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(up, new THREE.Vector3().crossVectors(n, up), n)); d.position.copy(LV(43.4, 58.5, zm));
+    }
+    axial(968, 158, -60, 60, 15, black); }
+
+  /* our silver motor cover, traced from the product photo, over the front sprocket on the chain side */
+  { const k = 52 / 245, T = ([x, y]) => [755 - (x - 322) * k, 612 + (y - 465) * k];
+    const curve = (pts, n) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'centripetal').getPoints(n).slice(0, -1).map(v => T([v.x, v.y]));
+    const oval = (x, y, a, b, rot) => Array.from({ length: 28 }, (_, i) => { const t = i * Math.PI / 14, u = a * Math.cos(t), v = b * Math.sin(t), q = rot * Math.PI / 180; return T([x + u * Math.cos(q) - v * Math.sin(q), y + u * Math.sin(q) + v * Math.cos(q)]); });
+    const out = curve([[269, 80], [307, 44], [345, 80], [345, 180], [380, 240], [460, 285], [510, 355], [545, 368], [605, 346], [648, 372], [640, 415], [500, 585], [440, 655], [350, 705], [270, 708], [200, 688], [140, 742], [85, 690], [114, 630], [75, 540], [72, 420], [110, 330], [180, 275], [245, 240], [268, 180]], 160);
+    const holes = [curve([[322, 368], [385, 385], [434, 442], [425, 480], [375, 545], [305, 563], [240, 530], [212, 465], [235, 415], [285, 375]], 60), oval(196, 368, 105, 48, -48), oval(400, 333, 82, 40, 38), oval(205, 590, 105, 48, 41), oval(427, 570, 98, 46, -47), oval(522, 434, 44, 27, 55), oval(307, 75, 19, 19, 0), oval(613, 376, 19, 19, 0)];
+    const g = slabG(out, -67, -62, 1, holes, 2); const m = add(g, silver.clone()); m.material.roughness = .28;
+    for (const p of [[307, 75], [613, 376]]) { const [x, y] = T(p); axial(x, y, -50, -70, 5.5, steel); }
+    const d = decal([['MOTOPARTS', .5, 110]], 25, 8, '#16181c'); d.rotation.y = Math.PI; d.position.copy(V(...T([140, 484]), -67.4)); }
 
   /* floor shadow */
   { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'), blob = (cx, cy, rx, ry, a) => { x.save(); x.translate(cx, cy); x.scale(rx, ry); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(4,46,58,${a})`); g.addColorStop(1, 'rgba(4,46,58,0)'); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); };
@@ -290,9 +327,9 @@ try {
   const ctl = new OrbitControls(camera, renderer.domElement); Object.assign(ctl, { enableDamping: true, dampingFactor: .07, enablePan: false, minDistance: 6, maxDistance: 60, maxPolarAngle: 1.56, autoRotate: !calm, autoRotateSpeed: .9 });
   let dist = 30, goal = null, want = 0, off = 0; const MID = [0, 3.7, 0];
   const place = (yaw, pitch, k, t) => ({ pos: new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist * k).add(new THREE.Vector3(...t)), to: new THREE.Vector3(...t) });
-  const VIEWS = { right: [.12, .08, 1, MID], left: [Math.PI - .12, .08, 1, MID], close: [.3, .1, .5, [.05, 3.85, .7]] };
-  const go = v => { stage.classList.toggle('near', v === VIEWS.close); ctl.autoRotate = false; goal = place(...v); if (calm) { camera.position.copy(goal.pos); ctl.target.copy(goal.to); goal = null; } };
-  for (const k in VIEWS) $('v-' + k).onclick = () => go(VIEWS[k]);
+  const VIEWS = { right: [.12, .08, 1, MID], left: [Math.PI - .12, .08, 1, MID], close: [.3, .1, .5, [.05, 3.85, .7]], front: [1.3, .3, .42, [2.3, 6.5, 0]], closeL: [Math.PI - .25, .1, .42, [-.3, 3.4, -.7]] };
+  const go = v => { stage.classList.toggle('near', [VIEWS.close, VIEWS.closeL, VIEWS.front].includes(v)); ctl.autoRotate = false; goal = place(...v); if (calm) { camera.position.copy(goal.pos); ctl.target.copy(goal.to); goal = null; } };
+  for (const k in VIEWS) { const b = $('v-' + k); if (b) b.onclick = () => go(VIEWS[k === 'close' && camera.position.z < 0 ? 'closeL' : k]); }
   const btn = $('off'), setOff = v => { want = v; btn.setAttribute('aria-pressed', !!v); btn.textContent = v ? 'Stick panel on' : 'Take panel off'; };
   const wear = () => setOff(0);
   btn.onclick = () => { setOff(want ? 0 : 1); if (want) { const left = camera.position.z < 0; go([left ? Math.PI + .1 : -.1, .1, 1, [-.2, 3.7, 0]]); } };
