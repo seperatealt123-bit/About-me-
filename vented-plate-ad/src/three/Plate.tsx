@@ -150,7 +150,7 @@ const boltGeometry = () => {
   return new THREE.LatheGeometry(dome.map(([x, y]) => new THREE.Vector2(x, y)), 40).rotateX(Math.PI / 2);
 };
 
-/** Photo-studio softboxes, so gloss black shows long clean highlights. */
+/** Photo-studio softboxes. Kept well to the sides: nearer the lens they glare across the flat face as it turns. */
 const studios = new WeakMap<THREE.WebGLRenderer, THREE.Texture>();
 const studio = (gl: THREE.WebGLRenderer) => {
   const known = studios.get(gl);
@@ -164,10 +164,9 @@ const studio = (gl: THREE.WebGLRenderer) => {
     m.lookAt(0, 0, 0);
     room.add(m);
   };
-  panel([-7, 2, 5], [2.6, 9], 8, "#fff1dc");
-  panel([7, 2, 5], [2.6, 9], 7, "#dcecff");
+  panel([-8.5, 2, 1.6], [2.6, 9], 8, "#fff1dc");
+  panel([8.5, 2, 1.6], [2.6, 9], 7, "#dcecff");
   panel([0, 9, 3], [9, 2.4], 6);
-  panel([-3, 3, 9], [1, 2.5], 3);
   panel([0, -8, 2], [40, 6], 0.7, "#dfe6f5");
   const pmrem = new THREE.PMREMGenerator(gl);
   const tex = pmrem.fromScene(room, 0.03).texture;

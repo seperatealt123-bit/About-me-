@@ -137,11 +137,11 @@ export const makeMaps = (branded: boolean) => {
       }
       // fine engine-turned swirl in the silver vinyl
       const swirl = Math.sin(x * 0.45 + 4 * Math.sin(y * 0.13)) * Math.sin(y * 0.5 + 4 * Math.sin(x * 0.117));
-      for (const [k, v] of [[0, 232], [1, 235], [2, 241]]) {
+      for (const [k, v] of [[0, 243], [1, 245], [2, 249]]) {
         col.data[i + k] += (v + swirl * 7 + (a - 0.5) * 10 - col.data[i + k]) * vinyl;
       }
       ormPx.data[i + 1] = vinyl > 0.5 ? 100 + swirl * 12 : glint ? 70 : inPanel ? 105 : 70;
-      ormPx.data[i + 2] = vinyl > 0.5 ? 110 : glint ? 255 : inPanel ? 90 : 0;
+      ormPx.data[i + 2] = vinyl > 0.5 ? 20 : glint ? 255 : inPanel ? 90 : 0;
       ormPx.data[i + 3] = 255;
       const tilt = glint ? 110 : inPanel ? 16 : vinyl > 0.5 ? 9 : 0;
       nPx.data[i] = 128 + (a - 0.5) * tilt;
