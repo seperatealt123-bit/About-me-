@@ -1,6 +1,6 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { spec } from "../spec";
+import { framesOf } from "../spec";
 import { C, cached, Cam, Stage, type V3 } from "../three/kit";
 import { Plate } from "../three/Plate";
 import { Many } from "./stamp/bake";
@@ -9,8 +9,7 @@ import { Glitch, Grooves } from "./stamp/Glitch";
 import { StampScene } from "./stamp/StampScene";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const stampScene = spec.scenes.find((s) => s.id === "stamp")!;
-const LAST_STAMP_FRAME = stampScene.duration * spec.format.fps - 1;
+const LAST_STAMP_FRAME = framesOf("stamp") - 1;
 
 const WHIP = 14; // the scratched picture starts to fly off
 const CUT = 17; // the beach takes over, mid-whip
@@ -61,7 +60,7 @@ const Hero: React.FC<{ frame: number }> = ({ frame }) => {
   return (
     <group position={at} rotation={[0.05 * calm * Math.sin(u * 0.07), -0.2 - speed * 2.4 + calm * 0.38 * Math.sin(u * 0.046), speed * 1.1]}
       scale={[1 + speed * 0.5, 1 - speed * 0.35, 1]}>
-      <Plate branded />
+      <Plate />
       <Many geometry={sparkle()} finish="glow" shadow={false} items={WINKS.map(([start, x, y, size]) => {
         const t = interpolate(frame, [start, start + 5, start + 12], [0, 1, 0], clamp);
         return { at: [x, y, 0.72] as V3, rot: [0, 0, (frame - start) * 0.06] as V3, scale: size * t };
@@ -73,7 +72,7 @@ const Hero: React.FC<{ frame: number }> = ({ frame }) => {
 const Arrival: React.FC<{ frame: number }> = ({ frame }) => {
   const land = frame - 25; // the plate crosses the middle here
   const kick = land < 0 ? 0 : Math.exp(-land / 5);
-  const glide = interpolate(frame, [CUT, 119], [0, 1], clamp);
+  const glide = interpolate(frame, [CUT, framesOf("pivot") - 1], [0, 1], clamp);
   const sweep = interpolate(frame % 60, [0, 60], [-7, 7]);
   const settle = interpolate(frame, [CUT, 21], [1, 0], clamp);
   return (

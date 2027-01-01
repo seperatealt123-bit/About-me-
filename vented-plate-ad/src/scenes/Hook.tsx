@@ -1,4 +1,5 @@
 import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { framesOf } from "../spec";
 import { Cam, Stage, useSubjectArea } from "../three/kit";
 import { Bike } from "./hook/Bike";
 import { kick, rattle } from "./hook/gust";
@@ -11,7 +12,7 @@ const WORLD_YAW = 0.3;
 const Shot: React.FC = () => {
   const f = useCurrentFrame();
   const { portrait } = useSubjectArea();
-  const push = interpolate(f, [0, 89], [0, 1], { easing: Easing.inOut(Easing.sin), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const push = interpolate(f, [0, framesOf("hook") - 1], [0, 1], { easing: Easing.inOut(Easing.sin), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const mix = (a: number, b: number) => a + (b - a) * push;
   const k = kick(f);
   // The square lens is longer so the camera stands further back and the sky stays inside Cam's far plane.

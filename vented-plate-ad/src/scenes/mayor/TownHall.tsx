@@ -1,9 +1,8 @@
 /** Town-hall front, stage, bunting, flags. Stage floor at y = 0. */
 import { useMemo } from "react";
-import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { C, Mat, RBox, cached, extrude, trace, type Pt, type V3 } from "../../three/kit";
-import { ring } from "./motion";
+import { ring, useStageFrame } from "./motion";
 
 const WALL = "#19aebb";
 const WALL_DARK = "#0f8b9c";
@@ -66,7 +65,7 @@ const swag = () =>
   });
 
 const Bunting: React.FC<{ at: V3; count: number; width: number }> = ({ at, count, width }) => {
-  const frame = useCurrentFrame();
+  const frame = useStageFrame();
   return (
     <group position={at}>
       {Array.from({ length: count }, (_, i) => {
@@ -88,7 +87,7 @@ const Bunting: React.FC<{ at: V3; count: number; width: number }> = ({ at, count
 
 /** Plain flag: the ripple grows away from the pole and travels outwards. */
 const Flag: React.FC<{ at: V3; side: number; color: string; phase: number }> = ({ at, side, color, phase }) => {
-  const frame = useCurrentFrame();
+  const frame = useStageFrame();
   const geometry = useMemo(() => {
     const g = new THREE.PlaneGeometry(2.1, 1.35, 28, 6);
     const p = g.attributes.position;
@@ -110,7 +109,7 @@ const Flag: React.FC<{ at: V3; side: number; color: string; phase: number }> = (
 };
 
 const Cloud: React.FC<{ at: V3; scale?: number }> = ({ at, scale = 1 }) => {
-  const frame = useCurrentFrame();
+  const frame = useStageFrame();
   return (
     <group position={[at[0] + frame * 0.006, at[1], at[2]]} scale={scale}>
       <RBox size={[4, 1, 1.4]} r={0.45} color={C.white} finish="matte" />

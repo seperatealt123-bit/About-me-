@@ -1,8 +1,8 @@
 /** Cube-headed townsfolk and press, seen from behind, in front of the stage. */
-import type { ReactNode } from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { useContext, type ReactNode } from "react";
+import { interpolate } from "remotion";
 import { C, RBox, useSubjectArea, type V3 } from "../../three/kit";
-import { BANNED, mouthAt, ring } from "./motion";
+import { BANNED, mouthAt, ring, useStageFrame, Won } from "./motion";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -52,7 +52,7 @@ const Camera: React.FC<{ flash: number }> = ({ flash }) => (
     <RBox at={[-0.08, -0.02, 0.18]} size={[0.74, 0.5, 0.06]} r={0.03} color="#7fe9ee" />
     <RBox at={[-0.08, -0.15, 0.215]} size={[0.3, 0.2, 0.03]} r={0.02} color={C.blue} />
     <RBox at={[-0.08, 0.03, 0.22]} size={[0.24, 0.18, 0.03]} r={0.02} color={C.skin} />
-    <RBox at={[-0.08, 0.15, 0.225]} size={[0.28, 0.08, 0.03]} r={0.015} color="#2a1f63" />
+    <RBox at={[-0.08, 0.15, 0.225]} size={[0.28, 0.08, 0.03]} r={0.015} color="#c9ced8" />
     <RBox at={[0.43, 0.1, 0.19]} size={[0.16, 0.16, 0.06]} r={0.04} color={C.red} />
     <RBox at={[0, 0.5, -0.02]} size={[0.5, 0.3, 0.3]} r={0.07} color={C.steel} />
     <RBox at={[0, 0.52, -0.19]} size={[0.56, 0.36, 0.08]} r={0.04} color={C.white} finish={flash > 0.3 ? "glow" : "gloss"} />
@@ -68,7 +68,7 @@ const Phone: React.FC = () => (
     <RBox at={[0, 0, 0.05]} size={[0.46, 0.82, 0.05]} r={0.03} color="#7fe9ee" />
     <RBox at={[0, -0.16, 0.08]} size={[0.34, 0.3, 0.03]} r={0.02} color={C.blue} />
     <RBox at={[0, 0.08, 0.085]} size={[0.26, 0.2, 0.03]} r={0.02} color={C.skin} />
-    <RBox at={[0, 0.22, 0.09]} size={[0.3, 0.09, 0.03]} r={0.015} color="#2a1f63" />
+    <RBox at={[0, 0.22, 0.09]} size={[0.3, 0.09, 0.03]} r={0.015} color="#c9ced8" />
   </group>
 );
 
@@ -85,20 +85,28 @@ const Raised: React.FC<{ who: Who; children: ReactNode }> = ({ who, children }) 
 );
 
 const Person: React.FC<{ who: Who; spread: number }> = ({ who, spread }) => {
-  const frame = useCurrentFrame();
+  const frame = useStageFrame();
   const f = frame - who.delay;
+  const won = useContext(Won);
   // Jump at the slams, then idle; turn to a neighbour when the ban lands.
   const jump = [2, 9].reduce((y, t) => y + Math.max(0, Math.sin(interpolate(f, [t, t + 6], [0, Math.PI], clamp))) * 0.26, 0);
   const land = ring(f, 0.07, 1.1, 0.25, [8, 15]);
   const gasp = interpolate(f, [BANNED, BANNED + 4, BANNED + 18, BANNED + 28], [0, 1, 1, 0], clamp);
+  const cheer = won ? Math.abs(Math.sin(f * 0.19 + who.at[0])) * 0.34 * interpolate(f, [1010, 1020], [0, 1], clamp) : 0;
+  const arms = won && !who.prop ? interpolate(f, [1012, 1020], [0, 1], clamp) : 0;
   const idle = Math.sin(frame * 0.1 + who.at[0] * 2) * 0.03;
   const turn = who.prop ? 0 : who.turn * gasp;
   const flash = who.prop === "camera" ? [22, 57, 92].reduce((a, t) => a + interpolate(frame, [t - 1, t, t + 2, t + 5], [0, 1, 0.5, 0], clamp), 0) : 0;
   return (
-    <group position={[who.at[0] * spread, who.at[1] + jump + idle + gasp * 0.07, who.at[2]]} scale={[1 + land * 0.6, 1 - land, 1]}>
+    <group position={[who.at[0] * spread, who.at[1] + jump + cheer + idle + gasp * 0.07, who.at[2]]} scale={[1 + land * 0.6, 1 - land, 1]}>
       <RBox at={[0, -1.1, 0]} size={[1.7, 1.7, 0.95]} r={0.28} color={who.shirt} />
       <RBox at={[0, -0.28, 0.05]} size={[0.9, 0.22, 0.8]} r={0.09} color={C.white} />
-      {[-1, 1].map((s) => who.prop ? null : <RBox key={s} at={[s * 0.95, -1.05, 0]} size={[0.42, 1.4, 0.6]} r={0.16} color={who.shirt} rot={[0, 0, s * (0.12 + gasp * 0.15)]} />)}
+      {[-1, 1].map((s) => who.prop ? null : (
+        <group key={s} position={[s * 0.82, -0.5, 0]} rotation={[0, 0, s * (0.12 + gasp * 0.15 + arms * (2.5 + Math.sin(f * 0.38) * 0.14))]}>
+          <RBox at={[0, -0.55, 0]} size={[0.42, 1.4, 0.6]} r={0.16} color={who.shirt} />
+          <RBox at={[0, -1.3, 0]} size={[0.36, 0.36, 0.4]} r={0.12} color={who.skin} />
+        </group>
+      ))}
       <group position={[0, 0.3, 0]} rotation={[-0.06 - gasp * 0.05 + mouthAt(frame) * 0.02, turn, idle * 1.5 + who.turn * 0.1 * gasp]}>
         <RBox size={[1.12, 1.02, 1.04]} r={0.18} color={who.skin} />
         {[-1, 1].map((s) => <RBox key={s} at={[s * 0.6, -0.08, -0.05]} size={[0.16, 0.3, 0.24]} r={0.07} color={who.skin} />)}
@@ -112,7 +120,7 @@ const Person: React.FC<{ who: Who; spread: number }> = ({ who, spread }) => {
 export const Crowd: React.FC = () => {
   const { portrait } = useSubjectArea();
   return (
-    <group position={portrait ? [0, 0.7, 6.6] : [0, 1.55, 6.6]} scale={portrait ? [0.84, 0.84, 0.84] : 0.9}>
+    <group position={portrait ? [0, 0.25, 6.6] : [0, 0.55, 6.6]} scale={portrait ? [0.84, 0.84, 0.84] : 0.9}>
       {PEOPLE.map((who) => <Person key={who.at[0]} who={who} spread={portrait ? 0.86 : 1} />)}
     </group>
   );

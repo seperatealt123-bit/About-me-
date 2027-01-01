@@ -3,6 +3,7 @@ import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { spec } from "../../spec";
 import fontData from "../../three/font.json";
 import { C, cached, extrude, Mat, type Pt } from "../../three/kit";
+import { Word3D } from "../../three/Text3D";
 import { Sheen } from "./Sheen";
 
 const font = new FontLoader().parse(fontData as never);
@@ -10,7 +11,8 @@ const font = new FontLoader().parse(fontData as never);
 /** Body size, units. The origin is the eyelet, so the tag swings from it. */
 export const TAG = { w: 5, top: 0.62, bottom: -3.3 };
 /** Centre of the lettering. */
-export const TAG_MIDDLE: Pt = [-0.06, -1.86];
+export const TAG_MIDDLE: Pt = [-0.06, -2.06];
+const ONLY = spec.scenes.find((s) => s.id === "price")!.onScreenText[0];
 const SHOULDER = -0.72;
 
 const roundedPolygon = <T extends THREE.Path>(path: T, pts: Pt[], radius: number): T => {
@@ -99,5 +101,6 @@ export const PriceTag: React.FC<{ sheen: number }> = ({ sheen }) => (
     </Sheen>
     <mesh position={[0, 0, 0.64]} castShadow><torusGeometry args={[0.3, 0.1, 16, 40]} /><Mat color={C.gold} finish="metal" /></mesh>
     <group position={[...TAG_MIDDLE, 0.66]}><Lettering /></group>
+    <group position={[0, -0.78, 0.9]}><Word3D text={ONLY} height={0.42} /></group>
   </group>
 );

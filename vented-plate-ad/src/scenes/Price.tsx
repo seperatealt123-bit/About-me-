@@ -1,5 +1,6 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import * as THREE from "three";
+import { framesOf } from "../spec";
 import { C, Cam, Mat, Stage, useSubjectArea, type V3 } from "../three/kit";
 import { Plate } from "../three/Plate";
 import { Burst, Sparkle } from "./price/Burst";
@@ -8,7 +9,7 @@ import { Beach, Confetti } from "./stamp/Beach";
 
 const POP = 2;
 /** Carry on where the pivot scene left the waves and clouds. */
-const BEACH_START = 120;
+const BEACH_START = framesOf("pivot");
 const DINGS = [6, 9];
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -46,7 +47,7 @@ export const Price: React.FC = () => {
   const frame = useCurrentFrame();
   const { portrait } = useSubjectArea(true);
   const layout: Layout = portrait
-    ? { fit: [5.4, 8.6], target: [0, 1.15, 0], plate: [0, 3.6, 0], tag: [-0.13, 1.5, 1], tagScale: 0.98 }
+    ? { fit: [5.4, 8.6], target: [0, 1.15, 0], plate: [0, 3.82, 0], tag: [-0.13, 1.5, 1], tagScale: 0.98 }
     : { fit: [5.5, 5.5], target: [0, 0.45, 0], plate: [0, 1.25, 0], tag: [0, 0.72, 1.1], tagScale: 0.86 };
 
   const kick = ring(frame, 9, 7);
@@ -63,7 +64,7 @@ export const Price: React.FC = () => {
       <Beach frame={BEACH_START + frame} lights={0.4} />
       <group position={[0, 1, -2.6]} scale={[1, 1, 0.35]}><Confetti frame={BEACH_START + frame} /></group>
       <group position={layout.plate} rotation={[-kick * 0.16, Math.sin(frame / 24) * 0.05, kick * 0.03]} scale={1.06}>
-        <Plate branded />
+        <Plate />
       </group>
       <Burst t={frame - POP - 1} at={middle} />
       {frame >= POP ? (

@@ -11,12 +11,14 @@ npx remotion render VentedPlateAd out/wcm-vented-plate-ad-square.mp4 --width=108
 
 The square version is the same composition with only the size changed.
 
-## Before posting
+## The script
 
-- Replace `[TOWN]` in the mayor scene's `onScreenText` with the real town, and keep the line to what
-  the town actually passed. Then re-voice it: `TOWN="Name" python scripts/make_vo.py mayor` followed
-  by `python3 scripts/make_mouth.py` (matches the mayor's mouth to the new clip).
-- If there is no real ban, change the hook, mayor and stamp lines so they don't claim one.
+> In this town, vented plates are banned. But from West Coast Moto, they're only $19.99.
+> Even the mayor switched his mind.
+
+The town and its mayor are made up: no real place, ban or person is named or shown. The plate carries
+the same marks as the one in the store photos (`src/three/plateMarks.ts`, traced from them). After
+changing the mayor's line, run `python scripts/make_vo.py mayor`, then `python scripts/make_mouth.py`.
 
 ## Changing things
 

@@ -81,8 +81,26 @@ def price_pop():
     return mix((0, pop), (0.14, 0.5 * ding(1976)), (0.23, 0.6 * ding(2637)))
 
 
+def crowd_cheer():
+    """A small crowd: many wavering vowel voices over clapping."""
+    x = t(2.4)
+    swell = np.minimum(1, x / 0.25) * np.minimum(1, (2.4 - x) / 1.1)
+    voices = np.zeros(len(x))
+    for _ in range(34):
+        f0 = rng.uniform(170, 480) * (1 + 0.18 * np.exp(-((x - rng.uniform(0.2, 0.9)) / 0.4) ** 2))
+        phase = np.cumsum(f0 * (1 + 0.012 * np.sin(2 * np.pi * rng.uniform(4, 7) * x + rng.uniform(0, 6)))) / SR
+        voices += rng.uniform(0.4, 1) * (2 * (phase % 1) - 1)
+    voices = band(voices, 500, 1500) + 0.5 * band(voices, 2000, 3200)
+    claps = np.zeros(len(x))
+    clap = band(rng.standard_normal(1600), 900, 4200) * np.exp(-np.arange(1600) / 260)
+    for _ in range(130):
+        i = rng.integers(0, len(x) - 1600)
+        claps[i:i + 1600] += clap * rng.uniform(0.3, 1)
+    return (voices / voices.std() * 0.6 + claps / claps.std() * 0.8 + 0.25 * band(rng.standard_normal(len(x)), 600, 3000)) * swell
+
+
 OUT.mkdir(parents=True, exist_ok=True)
-for fn in (wind_whoosh, gavel_tap, stamp_thud, record_scratch, price_pop):
+for fn in (wind_whoosh, gavel_tap, stamp_thud, record_scratch, price_pop, crowd_cheer):
     a = fn()
     a = a / np.abs(a).max() * 0.8
     a[-480:] *= np.linspace(1, 0, 480)

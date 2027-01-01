@@ -175,8 +175,8 @@ const studio = (gl: THREE.WebGLRenderer) => {
   return tex;
 };
 
-/** About 4.3 wide with its clamps, 3.5 tall, centred on the origin, front toward +z. `branded` adds the WCM logo and store name. */
-export const Plate: React.FC<{ branded?: boolean }> = ({ branded = false }) => {
+/** About 4.3 wide with its clamps, 3.5 tall, centred on the origin, front toward +z. Carries the same marks as the one in the store. */
+export const Plate: React.FC = () => {
   const gl = useThree((s) => s.gl);
   const shell = cached("plate shell", shellGeometry);
   const mesh = cached("plate mesh", meshGeometry);
@@ -184,7 +184,7 @@ export const Plate: React.FC<{ branded?: boolean }> = ({ branded = false }) => {
   const bolt = cached("plate bolt", boltGeometry);
 
   const mats = useMemo(() => {
-    const { map, orm, normal } = makeMaps(branded);
+    const { map, orm, normal } = makeMaps();
     return {
       shell: new THREE.MeshPhysicalMaterial({
         map, roughnessMap: orm, metalnessMap: orm, normalMap: normal, roughness: 1, metalness: 1,
@@ -195,7 +195,7 @@ export const Plate: React.FC<{ branded?: boolean }> = ({ branded = false }) => {
       bolt: new THREE.MeshStandardMaterial({ color: "#2a5cff", roughness: 0.22, metalness: 1 }),
       socket: new THREE.MeshStandardMaterial({ color: "#c98a2e", roughness: 0.35, metalness: 1 }),
     };
-  }, [branded]);
+  }, []);
   useLayoutEffect(() => {
     const env = studio(gl);
     for (const m of Object.values(mats)) { m.envMap = env; m.needsUpdate = true; }

@@ -7,12 +7,15 @@ export type Scene = {
   visual: string;
   asset: string;
   onScreenText: string[];
-  voiceover: string;
+  voiceover: string | null;
   sfx: string | null;
 };
 
 export const spec = raw as Omit<typeof raw, "scenes"> & { scenes: Scene[] };
 export const FPS = spec.format.fps;
+
+/** Scene length in frames. */
+export const framesOf = (id: string) => spec.scenes.find((s) => s.id === id)!.duration * FPS;
 
 /** Safe margin on all four sides, px. */
 export const SAFE = 80;
@@ -23,7 +26,7 @@ export const publicPath = (p: string) => p.replace(/^\//, "");
 /** Everything this render may load from public/, whether or not it exists. */
 export const candidates = (useAsset: string[]) => [
   ...spec.scenes.filter((s) => useAsset.includes(s.id)).map((s) => s.asset),
-  ...spec.scenes.map((s) => `audio/vo_${s.id}.wav`),
+  ...spec.scenes.filter((s) => s.voiceover).map((s) => `audio/vo_${s.id}.wav`),
   ...spec.scenes.flatMap((s) => (s.sfx ? [`audio/sfx/${s.sfx}.wav`] : [])),
 ].map(publicPath);
 

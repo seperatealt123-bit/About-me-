@@ -7,6 +7,7 @@ import { Mayor } from "./scenes/Mayor";
 import { Pivot } from "./scenes/Pivot";
 import { Price } from "./scenes/Price";
 import { Stamp } from "./scenes/Stamp";
+import { Switch } from "./scenes/Switch";
 import { FPS, spec, type Scene } from "./spec";
 import { C } from "./three/kit";
 import { Hud, Line3D } from "./three/Text3D";
@@ -19,7 +20,7 @@ export type AdProps = {
 };
 
 const SCENES: Record<string, React.FC> = {
-  hook: Hook, mayor: Mayor, stamp: Stamp, pivot: Pivot, price: Price, endcard: Endcard,
+  hook: Hook, mayor: Mayor, stamp: Stamp, pivot: Pivot, price: Price, switch: Switch, endcard: Endcard,
 };
 
 /** Frames into the scene at which the sound effect lands, to match the animation. */
@@ -29,6 +30,7 @@ const SFX: Record<string, { at: number; volume: number }> = {
   stamp: { at: 5, volume: 0.9 },
   pivot: { at: 0, volume: 0.45 },
   price: { at: 2, volume: 0.6 },
+  switch: { at: 20, volume: 0.35 },
 };
 
 /** Headline lines laid over each scene. Stamp and price carry their text on the 3D prop itself. */
@@ -39,18 +41,18 @@ const Headline: React.FC<{ scene: Scene }> = ({ scene }) => {
   let lines: ReactNode = null;
   if (scene.id === "hook") {
     lines = <Line3D text={a} top={tall ? 170 : 80} max={tall ? 250 : 150} rows={tall ? 2 : 1} delay={-7} />;
-  } else if (scene.id === "mayor") {
+  } else if (scene.id === "mayor" || scene.id === "switch") {
     lines = (
       <>
-        <Line3D text={a} top={tall ? 150 : 80} max={tall ? 120 : 70} color={C.yellow} delay={2} />
-        <Line3D text={b} top={tall ? 300 : 150} max={tall ? 190 : 110} rows={2} delay={10} />
+        <Line3D text={a} top={tall ? 170 : 80} max={tall ? 200 : 115} delay={scene.id === "mayor" ? 0 : 2} />
+        <Line3D text={b} top={tall ? 330 : 200} max={tall ? 250 : 125} color={C.yellow} delay={scene.id === "mayor" ? 10 : 14} />
       </>
     );
   } else if (scene.id === "pivot") {
     lines = (
       <>
         <Line3D text={a} top={tall ? 180 : 80} max={tall ? 200 : 120} delay={20} />
-        <Line3D text={b} top={tall ? 320 : 195} max={tall ? 250 : 130} color={C.yellow} delay={28} />
+        <Line3D text={b} top={tall ? 375 : 205} max={tall ? 250 : 130} color={C.yellow} delay={28} />
       </>
     );
   } else if (scene.id === "endcard") {

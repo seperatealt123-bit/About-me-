@@ -1,7 +1,7 @@
 /** Gavel, sound block and what flies off when they meet. */
-import { interpolate, random, useCurrentFrame } from "remotion";
+import { interpolate, random } from "remotion";
 import { C, RBox, type V3 } from "../../three/kit";
-import { SLAMS, ring } from "./motion";
+import { SLAMS, ring, useStageFrame } from "./motion";
 
 /** Centre of the fist in hand space: the handle runs through it along X. */
 export const GRIP: V3 = [0, 0.51, 0.36];
@@ -12,7 +12,7 @@ const WOOD = "#d4621e";
 const WOOD_DARK = "#a8430f";
 
 export const Gavel: React.FC<{ twirl: number }> = ({ twirl }) => {
-  const frame = useCurrentFrame();
+  const frame = useStageFrame();
   const hit = Math.max(0, ring(frame, 0.2, 0.9, 0.5));
   return (
     <group position={GRIP} rotation={[0, twirl * Math.PI * 2, 0]}>
@@ -36,7 +36,7 @@ const CHIPS = [C.yellow, C.woodLight, C.red, C.white, C.orange, C.yellow];
 
 /** Chunky cubes and a short burst of spikes, thrown out by each slam. */
 export const Impact: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useStageFrame();
   return (
     <group position={BLOCK}>
       {SLAMS.map((t, n) => {

@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import * as THREE from "three";
 import { C, RBox, type V3 } from "../../three/kit";
 
-export const SUIT = "#2456f5";
-export const SUIT_DARK = "#173bb8";
-export const SKIN = "#ffb377";
-export const SKIN_DARK = "#f2915a";
+export const SUIT = "#22356f";
+export const SUIT_DARK = "#16234f";
+export const SKIN = "#f6b48c";
+export const SKIN_DARK = "#e59a72";
 
 /** hands are drawn oversized: they have to read on a phone */
 export const HAND = 1.22;

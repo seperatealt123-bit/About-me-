@@ -3,8 +3,7 @@
  * product photo. Coordinates are photo pixels (1500 px wide, y down).
  */
 import * as THREE from "three";
-import { spec } from "../spec";
-import { LOGO_PATH } from "./logoPath";
+import { MARKS } from "./plateMarks";
 
 export type Px = [number, number];
 const CX = 750;
@@ -44,7 +43,7 @@ const ONE =
 
 /** Photo area covered by the textures. */
 const AREA = { x: 90, y: 410, w: 1320, h: 1220 };
-const RES = 1.7;
+const RES = 2;
 export const toUv = (x: number, y: number): Px => [
   (x * PER_UNIT + CX - AREA.x) / AREA.w,
   1 - (CY - y * PER_UNIT - AREA.y) / AREA.h,
@@ -74,25 +73,21 @@ const noise = (seed: number) => () => {
 };
 
 /** Silver vinyl shapes, painted in whatever fill is set. */
-const paintVinyl = (g: CanvasRenderingContext2D, branded: boolean) => {
+const paintVinyl = (g: CanvasRenderingContext2D) => {
   g.fill(new Path2D(ONE));
   g.lineWidth = 4;
   g.stroke(new Path2D("M160 708Q215 660 300 657L1200 657Q1290 660 1342 710"));
-  if (!branded) return;
-  // Logo left, store name beside it, where the real plate carries its maker's marks.
-  g.save();
-  g.translate(290, 486);
-  g.scale(0.21, 0.21);
-  g.fill(new Path2D(LOGO_PATH));
-  g.restore();
-  g.font = "italic 900 74px 'Liberation Sans', Arial, sans-serif";
-  g.textBaseline = "middle";
-  g.textAlign = "left";
-  g.fillText(spec.brand.name.toUpperCase(), 505, 592, 700);
+  for (const { at, path } of MARKS) {
+    g.save();
+    g.translate(...at);
+    g.scale(0.25, 0.25);
+    g.fill(new Path2D(path), "evenodd");
+    g.restore();
+  }
 };
 
 /** Colour, roughness/metalness and flake normals for the decal and shell. */
-export const makeMaps = (branded: boolean) => {
+export const makeMaps = () => {
   const panel = new Path2D();
   const pts: Px[] = [[CX, 530], ...PANEL_HALF.map(([x, y]): Px => [CX + x, y]), [CX, 1540], ...PANEL_HALF.map(([x, y]): Px => [CX - x, y]).reverse()];
   pts.forEach(([x, y], i) => (i ? panel.lineTo(x, y) : panel.moveTo(x, y)));
@@ -111,7 +106,7 @@ export const makeMaps = (branded: boolean) => {
   mask.g.fillStyle = "#f00";
   mask.g.fill(panel);
   mask.g.fillStyle = mask.g.strokeStyle = "#0f0";
-  paintVinyl(mask.g, branded);
+  paintVinyl(mask.g);
 
   const { width, height } = mask.canvas;
   const m = mask.g.getImageData(0, 0, width, height).data;
