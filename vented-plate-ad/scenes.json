@@ -1,0 +1,72 @@
+{
+  "title": "WCM Vented Plate Ad",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "durationSeconds": 20 },
+  "brand": {
+    "name": "West Coast Moto",
+    "url": "westcoastmoto.net",
+    "price": "$19.99",
+    "logoAsset": "/assets/wcm-logo.png"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 3,
+      "visual": "Close-up of a vented plate on a dirt bike, wind blowing, slow push-in",
+      "asset": "/assets/bike-plate-closeup.mp4",
+      "onScreenText": ["THE TOWN SAYS NO."],
+      "voiceover": "Vented plates. Gone.",
+      "sfx": "wind_whoosh"
+    },
+    {
+      "id": "mayor",
+      "start": 3,
+      "duration": 4,
+      "visual": "Placeholder: podium clip. REPLACE with the real public statement, or use a plain graphic. Do not use a real person's likeness without their permission.",
+      "asset": "/assets/mayor-placeholder.png",
+      "onScreenText": ["[TOWN] MAYOR:", "VENTED PLATES ARE BANNED"],
+      "voiceover": "Effective today, vented plates are banned in [TOWN].",
+      "sfx": "gavel_tap"
+    },
+    {
+      "id": "stamp",
+      "start": 7,
+      "duration": 3,
+      "visual": "Big red BANNED stamp slams onto the plate graphic, plate shakes",
+      "asset": "/assets/plate-graphic.png",
+      "onScreenText": ["BANNED."],
+      "voiceover": "Banned.",
+      "sfx": "stamp_thud"
+    },
+    {
+      "id": "pivot",
+      "start": 10,
+      "duration": 4,
+      "visual": "Screen freezes, record-scratch effect, then the WCM plate slides in center frame",
+      "asset": "/assets/wcm-plate.png",
+      "onScreenText": ["BUT WESTCOASTMOTO", "HAS THEM."],
+      "voiceover": "But westcoastmoto.net has them for nineteen ninety-nine.",
+      "sfx": "record_scratch"
+    },
+    {
+      "id": "price",
+      "start": 14,
+      "duration": 3,
+      "visual": "Price tag pops in over the plate, slight bounce",
+      "asset": "/assets/wcm-plate.png",
+      "onScreenText": ["$19.99"],
+      "voiceover": "Nineteen ninety-nine.",
+      "sfx": "price_pop"
+    },
+    {
+      "id": "endcard",
+      "start": 17,
+      "duration": 3,
+      "visual": "End card: logo, URL, small legal line",
+      "asset": "/assets/wcm-logo.png",
+      "onScreenText": ["WEST COAST MOTO", "westcoastmoto.net", "Check your local plate laws before you ride."],
+      "voiceover": "West Coast Moto dot net. Check your local plate laws first.",
+      "sfx": null
+    }
+  ]
+}

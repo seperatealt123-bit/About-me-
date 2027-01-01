@@ -1,0 +1,31 @@
+{
+  "name": "wcm-vented-plate-ad",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "sfx": "python3 scripts/make_sfx.py",
+    "vo": "python scripts/make_vo.py",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render VentedPlateAd out/wcm-vented-plate-ad.mp4",
+    "render:square": "remotion render VentedPlateAd out/wcm-vented-plate-ad-square.mp4 --width=1080 --height=1080"
+  },
+  "dependencies": {
+    "@expo-google-fonts/luckiest-guy": "^0.4.1",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.4",
+    "@remotion/cli": "^4.0.553",
+    "@remotion/three": "^4.0.553",
+    "opentype.js": "^2.0.2",
+    "postprocessing": "^6.39.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.188.0",
+    "typescript": "^5.9.3"
+  }
+}
