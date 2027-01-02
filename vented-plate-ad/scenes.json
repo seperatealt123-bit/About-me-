@@ -1,0 +1,107 @@
+{
+  "title": "WCM Vented Plate Ad",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSeconds": 20
+  },
+  "brand": {
+    "name": "West Coast Moto",
+    "url": "westcoastmoto.net",
+    "price": "$19.99",
+    "logoAsset": "/assets/wcm-logo.png"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 2,
+      "visual": "Close-up of a vented plate on a dirt bike, wind blowing, slow push-in",
+      "asset": "/assets/bike-plate-closeup.mp4",
+      "onScreenText": [
+        "IN THIS TOWN..."
+      ],
+      "voiceover": "In this town,",
+      "sfx": "wind_whoosh"
+    },
+    {
+      "id": "mayor",
+      "start": 2,
+      "duration": 3.5,
+      "visual": "The mayor of a made-up cartoon town bans vented plates from his podium. Resembles no real person.",
+      "asset": "/assets/mayor-placeholder.png",
+      "onScreenText": [
+        "VENTED PLATES",
+        "ARE BANNED."
+      ],
+      "voiceover": "vented plates are banned.",
+      "sfx": "gavel_tap"
+    },
+    {
+      "id": "stamp",
+      "start": 5.5,
+      "duration": 2,
+      "visual": "Big red BANNED stamp slams onto the plate graphic, plate shakes",
+      "asset": "/assets/plate-graphic.png",
+      "onScreenText": [
+        "BANNED."
+      ],
+      "voiceover": null,
+      "sfx": "stamp_thud"
+    },
+    {
+      "id": "pivot",
+      "start": 7.5,
+      "duration": 3.5,
+      "visual": "Screen freezes, record-scratch effect, then the WCM plate slides in center frame",
+      "asset": "/assets/wcm-plate.png",
+      "onScreenText": [
+        "BUT FROM",
+        "WEST COAST MOTO"
+      ],
+      "voiceover": "But from West Coast Moto,",
+      "sfx": "record_scratch"
+    },
+    {
+      "id": "price",
+      "start": 11.0,
+      "duration": 3,
+      "visual": "Price tag pops in over the plate, slight bounce",
+      "asset": "/assets/wcm-plate.png",
+      "onScreenText": [
+        "ONLY",
+        "$19.99"
+      ],
+      "voiceover": "they're only nineteen ninety-nine.",
+      "sfx": "price_pop"
+    },
+    {
+      "id": "switch",
+      "start": 14.0,
+      "duration": 3,
+      "visual": "Same podium: the mayor, now delighted, holds up the vented plate and gives a thumbs up, crowd cheering",
+      "asset": "/assets/mayor-switched.png",
+      "onScreenText": [
+        "EVEN THE MAYOR",
+        "SWITCHED HIS MIND."
+      ],
+      "voiceover": "Even the mayor switched his mind.",
+      "sfx": "crowd_cheer"
+    },
+    {
+      "id": "endcard",
+      "start": 17.0,
+      "duration": 3,
+      "visual": "End card: logo, URL, small legal line",
+      "asset": "/assets/wcm-logo.png",
+      "onScreenText": [
+        "WEST COAST MOTO",
+        "westcoastmoto.net",
+        "Check your local plate laws before you ride."
+      ],
+      "voiceover": null,
+      "sfx": null
+    }
+  ]
+}
